@@ -1,0 +1,11 @@
+node_modules/
+dist/
+qa/
+*.log
+.DS_Store
+Thumbs.db
+
+CODEX_TASK_CN.md
+QA_REPORT.md
+start-preview.cmd
+start-preview.ps1

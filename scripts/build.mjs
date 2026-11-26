@@ -1,0 +1,11 @@
+import {cp,mkdir,readdir,rm} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import './check.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const dist=path.resolve(root,'dist');
+if(path.dirname(dist)!==path.resolve(root)||path.basename(dist)!=='dist')throw new Error('Invalid build destination');
+await mkdir(dist,{recursive:true});
+for(const name of await readdir(dist))await rm(path.join(dist,name),{recursive:true,force:true});
+for(const name of ['index.html','style.css','script.js','data.js','.nojekyll','assets'])await cp(path.join(root,name),path.join(dist,name),{recursive:true});
+console.log('Prepared the academic page in dist/. No files were uploaded or published.');

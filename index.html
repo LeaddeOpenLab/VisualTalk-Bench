@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VisualTalk-Bench: evaluating question-driven avatar-led video explanations, including factuality, speech–visual consistency, and avatar–content pointing.">
+  <meta name="theme-color" content="#ffffff">
+  <title>VisualTalk-Bench: Evaluating Question-Driven Avatar-Led Video Explanations</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript-note">Enable JavaScript to view the quantitative results and browse the reference videos.</p></noscript>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="paper-header wrap" id="top">
+    <h1>VisualTalk-Bench: Evaluating Question-Driven<br class="desktop-break"> Avatar-Led Video Explanations</h1>
+    <p class="subtitle">A benchmark for explanations that connect spoken answers, visual content, and avatar gestures.</p>
+    <p class="author-line" id="author-line">Xin Zhang<sup>1</sup>, Tujie Xu<sup>2</sup>, Zhiyi Chen<sup>2</sup>, Xiaodong Zhang<sup>1</sup>, Sicheng Yang<sup>3</sup>, Minglei Li<sup>2</sup></p>
+    <p class="author-line"><sup>1</sup> University of Science and Technology of China &nbsp; <sup>2</sup> Leadde AI &nbsp; <sup>3</sup> Tsinghua University</p>
+    <div class="publication-links" id="publication-links" aria-label="Publication resources">
+      <a href="https://arxiv.org/abs/2611.25444" target="_blank" rel="noopener noreferrer">Paper</a><span class="resource-placeholder">Code</span><span class="resource-placeholder">Dataset</span>
+      <small>Additional links will be added upon public release</small>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <figure class="figure figure-wide" aria-labelledby="teaser-caption">
+      <a href="assets/figures/task-overview.webp" target="_blank" rel="noopener" aria-label="Open the task overview figure at full size"><img src="assets/figures/task-overview.webp" alt="Two VisualTalk-Bench tasks: financial-report explanation and an educational explanation, both delivered by an avatar." width="1951" height="806" fetchpriority="high"></a>
+      <figcaption id="teaser-caption"><b>Figure 1.</b> Two task settings: source-grounded financial explanations and document-free educational explanations. The avatar answers the question while presenting visual content.</figcaption>
+    </figure>
+
+    <section class="paper-section" id="abstract">
+      <h2>Abstract</h2>
+      <p>Advances in video generation and avatar synthesis enable new ways to answer user questions through visual explanations. This task requires a system to formulate a correct answer, translate relevant information into visual material, and deliver the explanation through an avatar's speech and actions. Existing benchmarks rarely assess whether avatars point to the visual content being discussed. We introduce <strong>VisualTalk-Bench</strong> for question-driven avatar-led video explanations in finance and Chinese and English education. It includes <strong>800 curated reference videos</strong> and <strong>100 independent evaluation requests</strong>, assessing Content Factuality, Speech–Visual Consistency, Visual Quality, Motion Smoothness, and Avatar–Content Pointing. Experiments across six complete agents show that factual precision and visual quality do not guarantee accurate pointing. A 26-participant study comparing four agents finds that Avatar-O Agent receives the highest average ratings for visual guidance, perceived pointing accuracy, and explanation effectiveness. The dataset and code are planned for release.</p>
+    </section>
+
+    <section class="paper-section" id="motivation">
+      <h2>Why pointing matters</h2>
+      <p>An explanation may contain a correct statement and an accurate chart while the presenter's gesture indicates the wrong region. VisualTalk-Bench evaluates the <em>observed gesture in the final video</em> relative to the visual element referenced in speech; generation-time target boxes are not used as evaluation evidence.</p>
+      <div class="two-figures">
+        <figure>
+          <div class="photo-with-target">
+            <img src="assets/figures/badcase-pointing-hit.webp" alt="Avatar pointing toward the intended content block in the final video" width="1434" height="788" loading="lazy">
+            <svg viewBox="0 0 1434 788" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="580" y="523" width="420" height="140"/></svg>
+          </div>
+          <figcaption><b>(a) Correct pointing.</b> The intended content region is identified.</figcaption>
+        </figure>
+        <figure>
+          <div class="photo-with-target">
+            <img src="assets/figures/badcase-pointing-miss.webp" alt="Avatar pointing above the intended content block in the final video" width="1386" height="672" loading="lazy">
+            <svg viewBox="0 0 1386 672" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="583" y="474" width="419" height="134"/></svg>
+          </div>
+          <figcaption><b>(b) Incorrect pointing.</b> The gesture misses the intended region.</figcaption>
+        </figure>
+      </div>
+      <p class="figure-note">Yellow outlines indicate the intended visual targets. These are illustrative examples, not additional quantitative results.</p>
+    </section>
+
+    <section class="paper-section" id="dataset">
+      <h2>Dataset</h2>
+      <p>VisualTalk-Bench contains 800 curated reference-video examples in three domains. A separate set of 100 evaluation requests is constructed independently for comparing complete question-to-video agents. Financial requests contain three ordered scenes; educational requests contain one.</p>
+      <div class="table-wrap">
+        <table class="dataset-table" aria-label="Reference corpus and independent evaluation requests by domain">
+          <thead><tr><th scope="col">Domain</th><th scope="col">Reference examples</th><th scope="col">Evaluation requests</th></tr></thead>
+          <tbody>
+            <tr><td>Finance</td><td>300</td><td>20</td></tr>
+            <tr><td>Chinese education</td><td>300</td><td>40</td></tr>
+            <tr><td>English education</td><td>200</td><td>40</td></tr>
+            <tr class="total"><td>Total</td><td>800</td><td>100</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Reference videos are excluded from system performance statistics. The reference set and evaluation requests are not a train/test split carved from one collection.</p>
+    </section>
+
+    <section class="paper-section" id="evaluation">
+      <h2>Evaluation protocol</h2>
+      <p>We evaluate five complementary dimensions independently rather than combining them into one score.</p>
+      <div class="metric-list">
+        <div><b>Content Factuality</b><span>Validity of statements in narration and visible content.</span></div>
+        <div><b>Speech–Visual Consistency</b><span>Whether narration agrees with the visual evidence shown at the corresponding time.</span></div>
+        <div><b>Avatar–Content Pointing</b><span>Occurrence of directed gestures and whether they identify the intended visual referent.</span></div>
+        <div><b>Visual Quality</b><span>Perceptual quality of the avatar and the complete visual scene.</span></div>
+        <div><b>Motion Smoothness</b><span>Temporal smoothness of tracked presenter pose, measured using normalized jerk.</span></div>
+      </div>
+    </section>
+
+    <section class="paper-section" id="method">
+      <h2>Avatar-O Agent</h2>
+      <p>We implement an agent that plans the answer, prepares narration and visual materials, connects spoken references to rendered targets, and synthesizes the avatar-led explanation. It serves as a reference realization of the task; the benchmark itself is architecture-agnostic.</p>
+      <figure class="figure">
+        <a href="assets/figures/pipeline.webp" target="_blank" rel="noopener" aria-label="Open the Avatar-O Agent framework figure at full size"><img src="assets/figures/pipeline.webp" width="1916" height="821" alt="Avatar-O Agent pipeline: content planning, scene and audio preparation, interaction cues, and presenter video generation" loading="lazy"></a>
+        <figcaption><b>Figure 2.</b> Avatar-O Agent and its interaction-planning workflow (adapted from the paper).</figcaption>
+      </figure>
+    </section>
+
+    <section class="paper-section" id="results">
+      <h2>Quantitative results</h2>
+      <p>The following values are the agent-level results reported in the paper. Each row represents a <em>complete task-to-video agent</em>, not an isolated video-generation model.</p>
+      <p class="table-scroll-note">Scroll the table horizontally to see all metrics.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Quantitative agent results, horizontally scrollable">
+        <table class="results-table" aria-label="Paper quantitative results for six complete agent configurations">
+          <thead><tr><th scope="col">Agent</th><th scope="col">Speech factuality ↑</th><th scope="col">Visual factuality ↑</th><th scope="col">Speech–visual ↑</th><th scope="col">Visual quality ↑</th><th scope="col">Jerk ↓</th><th scope="col">Pointing accuracy ↑</th><th scope="col">Pointing rate ↑</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <p class="note">All scores except jerk are on a 0–100 scale. Pointing Accuracy is <b>N/A</b> when there are no assessable directed gestures; this is different from a Pointing Rate of 0.00. Lower jerk does not necessarily imply better pointing or guidance.</p>
+    </section>
+
+    <section class="paper-section" id="examples">
+      <h2>Selected reference videos</h2>
+      <p>Twelve selected <strong>reference scenes</strong> illustrate the three dataset domains (four per domain). They are examples from the curated reference corpus, <strong>not</strong> the six-agent comparison set. Financial clips are individual scenes rather than complete three-scene answers.</p>
+      <div class="tabs" role="tablist" aria-label="Video domain">
+        <button type="button" class="active" id="domain-finance" data-domain="finance" role="tab" aria-controls="video-panel" aria-selected="true">Finance</button>
+        <button type="button" id="domain-education_zh" data-domain="education_zh" role="tab" aria-controls="video-panel" aria-selected="false" tabindex="-1">Chinese education</button>
+        <button type="button" id="domain-education_en" data-domain="education_en" role="tab" aria-controls="video-panel" aria-selected="false" tabindex="-1">English education</button>
+      </div>
+      <div id="video-panel" role="tabpanel" aria-labelledby="domain-finance"><p id="video-status" class="sr-only" role="status"></p><div id="video-grid" class="video-grid"></div></div>
+    </section>
+
+    <section class="paper-section citation" id="citation">
+      <h2>Citation and resources</h2>
+      <p><a href="https://arxiv.org/abs/2611.25444" target="_blank" rel="noopener noreferrer">Read the paper on arXiv.</a> Benchmark implementation and dataset download links are planned for release.</p>
+      <pre class="bibtex"><code>@misc{zhang2026visualtalkbench,
+  title={VisualTalk-Bench: Evaluating Question-Driven Avatar-Led Video Explanations},
+  author={Xin Zhang and Tujie Xu and Zhiyi Chen and Xiaodong Zhang and Sicheng Yang and Minglei Li},
+  year={2026},
+  eprint={2611.25444},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.25444}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="footer wrap">VisualTalk-Bench · Academic project page</footer>
+
+  <dialog id="video-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title">Video example</h2><button type="button" id="close-video" aria-label="Close video">×</button></div>
+    <video id="example-video" controls playsinline preload="none" aria-label="Selected reference scene with original narration"></video>
+    <div id="video-error" class="video-error" role="status" hidden><span>This video could not be loaded.</span><button type="button" id="retry-video">Retry</button></div>
+    <p id="dialog-meta"></p>
+  </dialog>
+</body>
+</html>

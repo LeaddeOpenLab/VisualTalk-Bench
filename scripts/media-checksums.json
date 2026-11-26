@@ -1,0 +1,86 @@
+[
+  {
+    "id": "edu_en_biology_003_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_en/005.mp4",
+    "sha256": "5e9bf25c0552c11fa4841f692b7090b2e20a9550ec1758a9ed4e00bcb43d850b",
+    "bytes": 1954873
+  },
+  {
+    "id": "edu_en_history_004_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_en/016.mp4",
+    "sha256": "f927a6775031287876a7022f9239ed23302c7d5825d37977445a3cb88e2ad026",
+    "bytes": 2352423
+  },
+  {
+    "id": "edu_en_history_005_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_en/013.mp4",
+    "sha256": "20c110cc91e17cea8bcf70c1a862e5d28c53e8b1ba9821d9182f8b6efb780ffd",
+    "bytes": 2107545
+  },
+  {
+    "id": "edu_en_physics_003_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_en/017.mp4",
+    "sha256": "bc35e0bc41261ea2e2f373013832e0fae1fba634cd2e8908297eb70b4ea9bcdf",
+    "bytes": 2563735
+  },
+  {
+    "id": "edu_biology_010_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_zh/014.mp4",
+    "sha256": "424c61263d6cded00d52b29053c54527b392fcebfbbe66bd86c5b870545b1312",
+    "bytes": 1975636
+  },
+  {
+    "id": "edu_chemistry_011_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_zh/003.mp4",
+    "sha256": "350a28f63495e6ae310233c043b218f9fb8fc081e4264c953a7a16165819005b",
+    "bytes": 1766785
+  },
+  {
+    "id": "edu_math_018_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_zh/007.mp4",
+    "sha256": "767a733a71150dcc7c4a7cda22e3a07185097865f9905b8bf6e3a21a6b88c74d",
+    "bytes": 1939995
+  },
+  {
+    "id": "edu_physics_001_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/education_zh/006.mp4",
+    "sha256": "aa69060d16ca7d9d5ed056faf16a7e4e9cf76dcd7578fbcb63505fbd0fc2f6e2",
+    "bytes": 1765586
+  },
+  {
+    "id": "cn_000001_1225475344_q02",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/finance/015.mp4",
+    "sha256": "60658cf254c427d9731a6c2cd99807715c09af5c3aa8a275bc95319cf0440b87",
+    "bytes": 1256364
+  },
+  {
+    "id": "cn_000002_1225521951_q01",
+    "sceneId": "scene-01",
+    "path": "assets/videos/reference/finance/001.mp4",
+    "sha256": "fcab35fc346f8df3d15913f532f793f378d703c1ff52a1ee1fef882b502f5065",
+    "bytes": 1443187
+  },
+  {
+    "id": "cn_600009_1225482768_q03",
+    "sceneId": "scene-03",
+    "path": "assets/videos/reference/finance/008.mp4",
+    "sha256": "7e7e86d526b66807a2677422b51d3d8405f1829c13b8282e3a31322dc3db6f5e",
+    "bytes": 824768
+  },
+  {
+    "id": "cn_600028_1225493867_q02",
+    "sceneId": "scene-02",
+    "path": "assets/videos/reference/finance/020.mp4",
+    "sha256": "9c4f56a80463dbfabc2e2bcde4c135c10bca06864a37acdce4b0211d2158ca08",
+    "bytes": 1156489
+  }
+]
