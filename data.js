@@ -221,7 +221,7 @@ window.VisualTalkData = {
   ],
   "resources": {
     "paper": "https://arxiv.org/abs/2611.25444",
-    "code": "",
+    "code": "https://github.com/LeaddeOpenLab/VisualTalk-Bench-Evaluation",
     "dataset": ""
   }
 };

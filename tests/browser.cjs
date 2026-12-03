@@ -40,10 +40,10 @@ const pass=s=>{report.assertions.push(s);console.log('PASS',s)};
  pass('All six agent rows and all seven quantitative columns match the supplied data, including N/A and 0.00.');
  for(const link of await page.locator('.figure>a').all()){const url=await link.getAttribute('href');assert.equal((await page.request.get(new URL(url,base).href)).status(),200);}
  const range=await page.request.get(retryURL,{headers:{Range:'bytes=0-127'}});assert.equal(range.status(),206);assert.equal((await range.body()).length,128);
- assert.equal(await page.locator('#publication-links a').count(),1);assert.equal(await page.locator('.resource-placeholder').count(),2);
+ assert.equal(await page.locator('#publication-links a').count(),2);assert.equal(await page.locator('.resource-placeholder').count(),1);
  // Simulate future partial resource configuration only in the test browser; production data stays unchanged.
  await page.route('**/data.js',async route=>{const r=await route.fetch();await route.fulfill({response:r,body:(await r.text())+'\nwindow.VisualTalkData.resources.paper="https://example.org/test-paper";'});});
- await page.reload();assert.equal(await page.locator('#publication-links a').count(),1);assert.equal(await page.locator('.resource-placeholder').count(),2);assert.equal(await page.locator('#publication-links a').getAttribute('rel'),'noopener noreferrer');await page.unroute('**/data.js');await page.reload();
+ await page.reload();assert.equal(await page.locator('#publication-links a').count(),2);assert.equal(await page.locator('.resource-placeholder').count(),1);for(const link of await page.locator('#publication-links a').all())assert.equal(await link.getAttribute('rel'),'noopener noreferrer');assert.equal(await page.locator('#publication-links a').filter({hasText:'Code'}).getAttribute('href'),'https://github.com/LeaddeOpenLab/VisualTalk-Bench-Evaluation');await page.unroute('**/data.js');await page.reload();
  pass('Full-size figure links and byte ranges work; missing public links stay honest placeholders, even after partial configuration.');
  const axePath=process.env.AXE_MODULE;const AxeBuilder=axePath?require(axePath).default:null;
  for(const width of [1440,1024,768,390,360]){

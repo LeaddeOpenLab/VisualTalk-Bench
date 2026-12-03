@@ -7,7 +7,7 @@ Academic project page for **VisualTalk-Bench: Evaluating Question-Driven Avatar-
 
 Xin Zhang, Tujie Xu, Zhiyi Chen, Xiaodong Zhang, Sicheng Yang, and Minglei Li. University of Science and Technology of China, Leadde AI, and Tsinghua University.
 
-This repository contains the **project website**. The benchmark implementation and full dataset are planned for release; this website repository does not constitute their release.
+This repository contains the **project website**. The evaluation code is available in [VisualTalk-Bench-Evaluation](https://github.com/LeaddeOpenLab/VisualTalk-Bench-Evaluation). The full dataset is planned for release; this repository contains the website source and selected demos.
 
 ## Local preview
 
